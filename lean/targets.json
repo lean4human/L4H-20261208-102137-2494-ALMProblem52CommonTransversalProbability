@@ -24,6 +24,30 @@
           "value": "此题比较添入正规子群前后，左陪集代表元集合同时代表右陪集的概率。将该不等式与定理 3.15 结合，可得到同态像中的相应概率比较。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group and both extreme subgroups are included. Normality of the trivial subgroup gives HN = H.",
+        "correspondence": {
+          "conclusion": "The probability for H in G is at most the probability for HN in G.",
+          "correspondence": "The two complement predicates are the unique representatives of the two coset quotients. The count is normalized by the subgroup order to the subgroup index. The join has carrier HN under the normality hypothesis.",
+          "definitions": "Two-sided transversals are actual subsets with exactly one representative of each left and each right coset. The probability is their number divided by the number of left transversals.",
+          "hypotheses": "G is finite, H is a subgroup of G, and N is normal in G.",
+          "reviewer": "site-review-Lpus3eARBFxPl990k5uJstnNMV0elMLHp2EPUxh3ySg",
+          "scope": "The target is the entire first question of Problem 5.2. The paper describes (5.1) as a consequence of the inequality with Theorem 3.15. The last sentence of Problem 5.2 asks for an equality classification.",
+          "source_statement": "Aivazidis, Loukaki and Müller, arXiv:2209.00986v2, §5, p. 37, Problem 5.2, opening question. Definition 3.1(i)–(ii), §3.1, p. 8, fixes the probability."
+        },
+        "dependencies": "The source definitions are in Definition 3.1(i)–(ii). The Lean target uses Mathlib's cosets, subgroup index and complements. Subgroup.mul_normal identifies the set product.",
+        "domains": "Finite groups, subgroups and their coset quotients, subsets of the ambient group, and rational probabilities.",
+        "evidence": {
+          "audit_sha256": "824f496b6bae8ed2c1b56c26b1064da06e0de009f03f1fa0350bf8554f627abb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7845fcab73443b330a62bd5789ac0f6f15b45a9f6ecd48b66c8f791ede1a47f6"
+        },
+        "nonvacuity": "A finite group has normal subgroups, including the trivial subgroup. Each subgroup contains the identity, so its order and the probability denominator are positive.",
+        "preparer": "site-publication-80812013b50e6194d04c12361e4b31a5c3c2ee9e",
+        "reviewer": "site-review-Lpus3eARBFxPl990k5uJstnNMV0elMLHp2EPUxh3ySg",
+        "source_sha256": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b",
+        "target_digest": "58f8950ad71db112292e9fd39d335e1c53635a6040528a6ae24303036a0e987e"
+      },
       "source": {
         "authors": [
           "S. Aivazidis",
@@ -36,7 +60,7 @@
         "revision": "80812013b50e6194d04c12361e4b31a5c3c2ee9e",
         "sha256": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58f8950ad71db112292e9fd39d335e1c53635a6040528a6ae24303036a0e987e"
     }
   }
