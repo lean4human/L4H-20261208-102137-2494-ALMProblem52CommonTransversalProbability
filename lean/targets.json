@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-102137-2494-ALMProblem52CommonTransversalProbability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group. For each subgroup $K\\leq G$, let $\\mathrm{DT}_G(K)$ be the set of all subsets $T\\subseteq G$ that contain exactly one element of each left coset of $K$ and exactly one element of each right coset of $K$. Define\n$$\nP_G(K)=\\frac{|\\mathrm{DT}_G(K)|}{|K|^{[G:K]}}.\n$$\nThis is the probability that a uniformly chosen left transversal of $K$ is also a right transversal.\n\nIf $H\\leq G$ and $N\\unlhd G$, does the subgroup $HN=\\{hn:h\\in H,\\ n\\in N\\}$ always satisfy\n$$\nP_G(H)\\leq P_G(HN).\n$$",
+          "title": "Aivazidis–Loukaki–Müller Problem 5.2 on common transversal probability under normal extension",
+          "value": "The question relates the probabilities of choosing common left and right coset representatives before and after adjoining a normal subgroup. With Theorem 3.15, the inequality gives the comparison with the probability in a homomorphic image."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群。对每个子群 $K\\leq G$，令 $\\mathrm{DT}_G(K)$ 为所有满足下列条件的子集 $T\\subseteq G$ 所成的集合：$T$ 在 $K$ 的每个左陪集和每个右陪集中都恰含一个元素。定义\n$$\nP_G(K)=\\frac{|\\mathrm{DT}_G(K)|}{|K|^{[G:K]}}.\n$$\n这就是从 $K$ 的左横截集中均匀随机选取一个，所选集合同时也是右横截集的概率。\n\n若 $H\\leq G$ 且 $N\\unlhd G$，对乘积子群 $HN=\\{hn:h\\in H,\\ n\\in N\\}$，是否总有\n$$\nP_G(H)\\leq P_G(HN).\n$$",
+          "title": "Aivazidis–Loukaki–Müller 问题 5.2：正规扩张下共同横截集概率的单调性",
+          "value": "此题比较添入正规子群前后，左陪集代表元集合同时代表右陪集的概率。将该不等式与定理 3.15 结合，可得到同态像中的相应概率比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. Aivazidis",
+          "M. Loukaki",
+          "T. W. Müller"
+        ],
+        "locator": "Section 5, Problem 5.2, opening question, printed and PDF p. 37.",
+        "path": "README.md",
+        "prior_credit": "Aivazidis, Loukaki and Müller pose the universal inequality and report GAP checks through group order 200. Their Proposition 3.2 gives the formula for the probability as a product over double cosets. At TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1, D5.S3.FiniteGroups.TransversalProbabilityMonotone.result proves the full inequality by comparing these factors under the quotient map on left cosets.",
+        "revision": "80812013b50e6194d04c12361e4b31a5c3c2ee9e",
+        "sha256": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b"
+      },
+      "state": "preparing",
+      "target_digest": "58f8950ad71db112292e9fd39d335e1c53635a6040528a6ae24303036a0e987e"
+    }
+  }
 }
