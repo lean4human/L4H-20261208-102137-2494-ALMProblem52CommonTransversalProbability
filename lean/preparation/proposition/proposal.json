@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is any finite group, $H\\leq G$, and $N\\unlhd G$.",
+      "id": "finite-group-and-subgroups",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G] (H N : Subgroup G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all subsets $T\\subseteq G$ that contain exactly one element of each left coset of $K$ and exactly one element of each right coset of $K$.",
+      "id": "two-sided-transversal-subsets",
+      "lean_fragment": "{T : Set G // Subgroup.IsComplement T (H : Set G) ∧\n    Subgroup.IsComplement (H : Set G) T}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_G(K)=\\frac{|\\mathrm{DT}_G(K)|}{|K|^{[G:K]}}.",
+      "id": "normalized-probability",
+      "lean_fragment": "(Nat.card (ALMCommonTransversals H) : ℚ) / (Nat.card H : ℚ) ^ H.index",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_G(H)\\leq P_G(HN).",
+      "id": "normal-product-and-monotonicity",
+      "lean_fragment": "N.Normal → almCommonTransversalProbability H ≤ almCommonTransversalProbability (H ⊔ N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80812013b50e6194d04c12361e4b31a5c3c2ee9e",
+  "reading": {
+    "en": {
+      "contribution": "The opening question of Problem 5.2 asks whether this probability is nondecreasing under adjoining a normal subgroup in every finite group. Theorem 3.15 then gives the comparison with the homomorphic image.",
+      "credit": "Stefanos Aivazidis, Maria Loukaki and Thomas W. Müller posed the inequality in arXiv v1 as Problem 12.2 and in the cited v2 as Problem 5.2. The authors report GAP checks through group order 200 and give the double-coset formula in Proposition 3.2. TrureTuring's pinned TransversalProbabilityMonotone.result proves the universal inequality.",
+      "motivation": "Adjoining a normal subgroup combines cosets. The question asks how this affects the probability that a left transversal is simultaneously a right transversal.",
+      "statement": "Let $G$ be a finite group. For each subgroup $K\\leq G$, let $\\mathrm{DT}_G(K)$ be the set of all subsets $T\\subseteq G$ that contain exactly one element of each left coset of $K$ and exactly one element of each right coset of $K$. Define\n$$\nP_G(K)=\\frac{|\\mathrm{DT}_G(K)|}{|K|^{[G:K]}}.\n$$\nThis is the probability that a uniformly chosen left transversal of $K$ is also a right transversal.\n\nIf $H\\leq G$ and $N\\unlhd G$, does the subgroup $HN=\\{hn:h\\in H,\\ n\\in N\\}$ always satisfy\n$$\nP_G(H)\\leq P_G(HN).\n$$",
+      "title": "Aivazidis–Loukaki–Müller Problem 5.2 on common transversal probability under normal extension"
+    },
+    "zh": {
+      "contribution": "问题 5.2 的首问询问，在任意有限群中添入正规子群后，这一概率是否总不减。结合定理 3.15 可推出对同态像的相应比较。",
+      "credit": "Stefanos Aivazidis、Maria Loukaki 与 Thomas W. Müller 在 arXiv v1 的问题 12.2 及所引 v2 的问题 5.2 提出该不等式。原作者报告了群阶至 200 的 GAP 核查，并在命题 3.2 给出双陪集乘积公式。TrureTuring 固定提交的 TransversalProbabilityMonotone.result 证明了普适不等式。",
+      "motivation": "添入正规子群会合并陪集。原题考察左横截集同时也是右横截集的概率随之如何变化。",
+      "statement": "设 $G$ 为有限群。对每个子群 $K\\leq G$，令 $\\mathrm{DT}_G(K)$ 为所有满足下列条件的子集 $T\\subseteq G$ 所成的集合：$T$ 在 $K$ 的每个左陪集和每个右陪集中都恰含一个元素。定义\n$$\nP_G(K)=\\frac{|\\mathrm{DT}_G(K)|}{|K|^{[G:K]}}.\n$$\n这就是从 $K$ 的左横截集中均匀随机选取一个，所选集合同时也是右横截集的概率。\n\n若 $H\\leq G$ 且 $N\\unlhd G$，对乘积子群 $HN=\\{hn:h\\in H,\\ n\\in N\\}$，是否总有\n$$\nP_G(H)\\leq P_G(HN).\n$$",
+      "title": "Aivazidis–Loukaki–Müller 问题 5.2：正规扩张下共同横截集概率的单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-102137-2494-ALMProblem52CommonTransversalProbability",
+  "review_scope": {
+    "boundary_cases": "The trivial group and both extreme subgroups are included. Normality of the trivial subgroup gives HN = H.",
+    "correspondence": {
+      "conclusion": "The probability for H in G is at most the probability for HN in G.",
+      "correspondence": "The two complement predicates are the unique representatives of the two coset quotients. The count is normalized by the subgroup order to the subgroup index. The join has carrier HN under the normality hypothesis.",
+      "definitions": "Two-sided transversals are actual subsets with exactly one representative of each left and each right coset. The probability is their number divided by the number of left transversals.",
+      "hypotheses": "G is finite, H is a subgroup of G, and N is normal in G.",
+      "reviewer": "site-review-Lpus3eARBFxPl990k5uJstnNMV0elMLHp2EPUxh3ySg",
+      "scope": "The target is the entire first question of Problem 5.2. The paper describes (5.1) as a consequence of the inequality with Theorem 3.15. The last sentence of Problem 5.2 asks for an equality classification.",
+      "source_statement": "Aivazidis, Loukaki and Müller, arXiv:2209.00986v2, §5, p. 37, Problem 5.2, opening question. Definition 3.1(i)–(ii), §3.1, p. 8, fixes the probability."
+    },
+    "dependencies": "The source definitions are in Definition 3.1(i)–(ii). The Lean target uses Mathlib's cosets, subgroup index and complements. Subgroup.mul_normal identifies the set product.",
+    "domains": "Finite groups, subgroups and their coset quotients, subsets of the ambient group, and rational probabilities.",
+    "nonvacuity": "A finite group has normal subgroups, including the trivial subgroup. Each subgroup contains the identity, so its order and the probability denominator are positive.",
+    "preparer": "site-publication-80812013b50e6194d04c12361e4b31a5c3c2ee9e",
+    "reviewer": "site-review-Lpus3eARBFxPl990k5uJstnNMV0elMLHp2EPUxh3ySg",
+    "source_sha256": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b",
+    "target_digest": "58f8950ad71db112292e9fd39d335e1c53635a6040528a6ae24303036a0e987e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. Aivazidis",
+      "M. Loukaki",
+      "T. W. Müller"
+    ],
+    "locator": "Section 5, Problem 5.2, opening question, printed and PDF p. 37.",
+    "path": "README.md",
+    "prior_credit": "Aivazidis, Loukaki and Müller pose the universal inequality and report GAP checks through group order 200. Their Proposition 3.2 gives the formula for the probability as a product over double cosets. At TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1, D5.S3.FiniteGroups.TransversalProbabilityMonotone.result proves the full inequality by comparing these factors under the quotient map on left cosets.",
+    "revision": "80812013b50e6194d04c12361e4b31a5c3c2ee9e",
+    "sha256": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b"
+  },
+  "source_digest": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b",
+  "sources": {
+    "README.md": {
+      "sha256": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Rat.Defs\nimport Mathlib.GroupTheory.Complement\nimport Mathlib.GroupTheory.Index\n\n/-- The subsets of `G` that meet each left and each right coset of `H` exactly once. -/\ndef ALMCommonTransversals {G : Type} [Group G] (H : Subgroup G) : Type :=\n  {T : Set G // Subgroup.IsComplement T (H : Set G) ∧\n    Subgroup.IsComplement (H : Set G) T}\n\n/-- The probability that a uniformly chosen left transversal of `H` is two-sided. -/\nnoncomputable def almCommonTransversalProbability {G : Type} [Group G] [Finite G]\n    (H : Subgroup G) : ℚ :=\n  (Nat.card (ALMCommonTransversals H) : ℚ) / (Nat.card H : ℚ) ^ H.index\n\n/-- Problem 5.2 of Aivazidis, Loukaki and Müller. The join `H ⊔ N` is `HN`\nwhen `N` is normal. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G] (H N : Subgroup G),\n    N.Normal → almCommonTransversalProbability H ≤ almCommonTransversalProbability (H ⊔ N)\n",
+    "state": "preparing",
+    "target_digest": "58f8950ad71db112292e9fd39d335e1c53635a6040528a6ae24303036a0e987e"
+  },
+  "target_id": "proposition"
+}
