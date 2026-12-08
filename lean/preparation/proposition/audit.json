@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial finite group and H equal to the trivial or whole subgroup are included.",
+      "clause": "finite-group-and-subgroups",
+      "conclusion": "The comparison uses the same ambient group on both sides.",
+      "definitions": "Subgroup G consists of subgroups of the single ambient group G.",
+      "dependencies": "Uses Lean's Group and Finite and Mathlib's Subgroup. Every finite group has a finite model in Type by transport along a finite enumeration.",
+      "hypotheses": "Group G and Finite G impose the finite group hypothesis and allow arbitrary group operations.",
+      "nonvacuity": "Every group has a trivial subgroup and a whole subgroup.",
+      "quantifiers": "All finite groups G and all subgroups H and N of the same G are quantified.",
+      "scope_and_credit": "These are the opening hypotheses of Aivazidis, Loukaki and Müller's Problem 5.2 on p. 37.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the trivial subgroup, the unique admissible subset is all of G. For the whole subgroup, the admissible subsets are the singletons.",
+      "clause": "two-sided-transversal-subsets",
+      "conclusion": "The subtype has one element for each two-sided transversal subset.",
+      "definitions": "Mathlib identifies IsComplement T H and IsComplement H T with unique representatives of every left and every right coset, respectively.",
+      "dependencies": "The two Mathlib isComplement_subgroup lemmas express the coset conditions as fibers of the left- and right-coset representative maps.",
+      "hypotheses": "The two subgroups from Definition 3.1(i) are both the input subgroup of ALMCommonTransversals.",
+      "nonvacuity": "The trivial subgroup has the two-sided transversal G itself.",
+      "quantifiers": "Each subset T is tested once for each of the two coset conditions.",
+      "scope_and_credit": "This is Definition 3.1(i) on p. 8 specialized to H = K as prescribed by 3.1(ii).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive since H contains the identity. The trivial and whole subgroups both give probability one.",
+      "clause": "normalized-probability",
+      "conclusion": "Rational division gives exactly the source probability because one independently chooses a representative from each left coset, all of size |H|.",
+      "definitions": "Nat.card counts the finite subtype of subsets. Nat.card H is the subgroup order. H.index is the cardinality of the left-coset quotient.",
+      "dependencies": "Uses Mathlib's subgroup index, natural cardinality and exact rational arithmetic.",
+      "hypotheses": "The source's equal-index requirement holds with H on both sides. Finiteness gives finite cardinalities.",
+      "nonvacuity": "The positive denominator makes the probability defined for every input in the target.",
+      "quantifiers": "The formula is defined for every subgroup H of a finite G.",
+      "scope_and_credit": "Definition 3.1(ii), p. 8, defines P_G(H). Definition 3.1(iii) defines the separate group invariant tp(G).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N equal to the trivial subgroup gives equality. With N equal to G the right-hand probability is one.",
+      "clause": "normal-product-and-monotonicity",
+      "conclusion": "The same normalized probability is evaluated at H on the left and HN on the right, in the original ambient group.",
+      "definitions": "The carrier of H ⊔ N is the product HN by Subgroup.mul_normal under N.Normal.",
+      "dependencies": "The source uses a product subgroup. The exact identification with the Lean join uses Mathlib's Subgroup.mul_normal.",
+      "hypotheses": "The implication assumes normality of N in G. The preceding binders give arbitrary H.",
+      "nonvacuity": "The normality hypothesis is realized, for example, by the trivial subgroup of every finite group.",
+      "quantifiers": "For every finite G, every H and every normal N, the inequality is from H to HN.",
+      "scope_and_credit": "This is the opening question of Problem 5.2. The paper derives the image comparison via Theorem 3.15 and separately asks for an equality characterization in (5.1).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7845fcab73443b330a62bd5789ac0f6f15b45a9f6ecd48b66c8f791ede1a47f6",
+  "repository": "lean4human/L4H-20261208-102137-2494-ALMProblem52CommonTransversalProbability",
+  "reviewer_operation": "site-review-Lpus3eARBFxPl990k5uJstnNMV0elMLHp2EPUxh3ySg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, the submitted Chinese translation and the registered Lean file all match the opening question of arXiv:2209.00986v2 Problem 5.2. Definition 3.1(i)–(ii) yields precisely the count of two-sided subsets and the exponent [G:H]. The natural cardinalities are cast into the rationals before the division. The only subgroup hypothesis beyond membership in G is normality of N, which identifies the join with HN without imposing normality on H. The finite GAP check is background to the question. The theorem of TrureTuring concerns the same universal inequality. The equality request concerns (5.1) and has its own scope.",
+  "source_digest": "230b02eecc9df6603780252777e5c61f58a5ac329661029bd4c847c903459b4b",
+  "target_id": "proposition"
+}
